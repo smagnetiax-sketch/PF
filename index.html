@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bishu Roy | Video Editor & Motion Graphics Artist</title>
+    <meta name="description" content="Portfolio of Bishu Roy - Video Editor & Motion Graphics Artist scaling brands and creators.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#0a0a0a',
+                        card: '#121212',
+                        primary: '#6366f1',
+                        accent: '#d946ef', 
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Utilities */
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #6366f1, #d946ef, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: gradientMove 5s linear infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366f1;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-primary selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-white/5 bg-dark/80 backdrop-blur-md transition-all duration-300" id="navbar">
+        <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="#" class="flex items-center space-x-2 rtl:space-x-reverse">
+                <div class="w-8 h-8 bg-gradient-to-br from-primary to-accent rounded flex items-center justify-center font-display font-bold text-white">B</div>
+                <span class="self-center text-xl font-display font-bold whitespace-nowrap text-white tracking-tight">Bishu<span class="text-primary">Roy</span></span>
+            </a>
+            <button data-collapse-toggle="navbar-default" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-400 rounded-lg md:hidden hover:bg-white/10 focus:outline-none" aria-controls="navbar-default" aria-expanded="false" id="menu-btn">
+                <span class="sr-only">Open main menu</span>
+                <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/>
+                </svg>
+            </button>
+            <div class="hidden w-full md:block md:w-auto" id="navbar-default">
+                <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 border border-white/10 rounded-lg bg-card md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-transparent">
+                    <li><a href="#home" class="block py-2 px-3 text-white bg-primary rounded md:bg-transparent md:text-primary md:p-0" aria-current="page">Home</a></li>
+                    <li><a href="#achievements" class="block py-2 px-3 text-gray-300 hover:text-white md:hover:text-primary md:p-0 transition">Impact</a></li>
+                    <li><a href="#skills" class="block py-2 px-3 text-gray-300 hover:text-white md:hover:text-primary md:p-0 transition">Skills</a></li>
+                    <li><a href="#experience" class="block py-2 px-3 text-gray-300 hover:text-white md:hover:text-primary md:p-0 transition">Experience</a></li>
+                    <li><a href="#contact" class="block py-2 px-3 text-gray-300 hover:text-white md:hover:text-primary md:p-0 transition">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-dark transform translate-x-full transition-transform duration-300 md:hidden flex flex-col items-center justify-center space-y-8 text-2xl">
+        <a href="#home" class="mobile-link text-white hover:text-primary">Home</a>
+        <a href="#achievements" class="mobile-link text-white hover:text-primary">Impact</a>
+        <a href="#skills" class="mobile-link text-white hover:text-primary">Skills</a>
+        <a href="#experience" class="mobile-link text-white hover:text-primary">Experience</a>
+        <a href="#contact" class="mobile-link text-white hover:text-primary">Contact</a>
+        <button id="close-menu" class="absolute top-5 right-5 text-gray-400 hover:text-white text-3xl">&times;</button>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
+        <!-- Background Blobs -->
+        <div class="absolute top-0 -left-4 w-72 h-72 bg-primary rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+        <div class="absolute top-0 -right-4 w-72 h-72 bg-accent rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-8 left-20 w-72 h-72 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
+
+        <div class="container mx-auto px-4 relative z-10 text-center">
+            <div class="inline-block mb-4 px-4 py-1 rounded-full border border-white/10 bg-white/5 text-sm font-medium text-gray-300 backdrop-blur-sm animate-fade-in-up">
+                📍 Based in Siliguri, India
+            </div>
+            <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold mb-6 tracking-tight leading-tight animate-fade-in-up" style="animation-delay: 0.1s;">
+                Visual Stories <br>
+                <span class="text-gradient">That Move.</span>
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-8 leading-relaxed animate-fade-in-up" style="animation-delay: 0.2s;">
+                Video Editor & Motion Graphics Artist with 5+ years of experience. 
+                Transforming raw footage into cinematic narratives that scale brands and engage audiences.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 animate-fade-in-up" style="animation-delay: 0.3s;">
+                <a href="#contact" class="px-8 py-3.5 rounded-lg bg-primary hover:bg-primary/90 text-white font-semibold transition duration-300 shadow-lg shadow-primary/25 flex items-center justify-center gap-2 group">
+                    Start a Project
+                    <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a href="mailto:bishu45@gmail.com?subject=Portfolio%20Request" class="px-8 py-3.5 rounded-lg border border-white/10 hover:bg-white/5 text-white font-semibold transition duration-300 backdrop-blur-sm flex items-center justify-center gap-2">
+                    <i class="fas fa-download"></i> Request Portfolio
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-gray-500">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Stats / Impact Section -->
+    <section id="achievements" class="py-12 bg-card border-y border-white/5">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="reveal">
+                    <h3 class="text-4xl md:text-5xl font-bold text-white mb-2 font-display">167K+</h3>
+                    <p class="text-sm text-gray-400 uppercase tracking-wider">Follower Growth</p>
+                </div>
+                <div class="reveal transition-delay-100">
+                    <h3 class="text-4xl md:text-5xl font-bold text-white mb-2 font-display">5M+</h3>
+                    <p class="text-sm text-gray-400 uppercase tracking-wider">Reel Views</p>
+                </div>
+                <div class="reveal transition-delay-200">
+                    <h3 class="text-4xl md:text-5xl font-bold text-white mb-2 font-display">300+</h3>
+                    <p class="text-sm text-gray-400 uppercase tracking-wider">Projects Delivered</p>
+                </div>
+                <div class="reveal transition-delay-300">
+                    <h3 class="text-4xl md:text-5xl font-bold text-white mb-2 font-display">5+</h3>
+                    <p class="text-sm text-gray-400 uppercase tracking-wider">Years Experience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Achievements -->
+    <section class="py-20 bg-dark relative">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-16 items-start">
+                <!-- Profile Text -->
+                <div class="lg:w-1/2 reveal">
+                    <h2 class="text-3xl md:text-4xl font-display font-bold mb-6">Crafting <span class="text-primary">Viral Moments</span> & Cinematic Experiences</h2>
+                    <p class="text-gray-400 mb-6 text-lg">
+                        I am a detail-oriented Creative Visual Designer who doesn't just edit videos—I engineer attention. From scaling a creator's Instagram from <span class="text-white font-semibold">2,000 to 167,000 followers</span> to delivering polished brand films for major institutions.
+                    </p>
+                    <p class="text-gray-400 mb-8 text-lg">
+                        Whether it's roto-multiplication compositing or high-retention social media edits, I bring a mix of technical mastery and creative storytelling to every timeline.
+                    </p>
+                    
+                    <!-- Highlight Box -->
+                    <div class="p-6 rounded-xl glass-panel border-l-4 border-accent mb-8">
+                        <h4 class="text-white font-bold text-lg mb-2"><i class="fab fa-youtube text-red-500 mr-2"></i> Youtube Recognition</h4>
+                        <p class="text-gray-400">Ranked Top 5 on YouTube search for "Flicker Text After Effects" tutorial with 37K+ views.</p>
+                    </div>
+                </div>
+
+                <!-- Skills Grid -->
+                <div class="lg:w-1/2 w-full reveal">
+                    <h3 class="text-2xl font-display font-bold mb-6 border-b border-white/10 pb-4">Technical Arsenal</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="skills">
+                        <!-- Skill Card 1 -->
+                        <div class="bg-white/5 p-5 rounded-lg hover:bg-white/10 transition duration-300 group">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="font-bold text-lg text-white">Video Editing</span>
+                                <i class="fas fa-video text-primary group-hover:scale-110 transition"></i>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-black/40 rounded text-xs text-gray-300 border border-white/5">Premiere Pro (Expert)</span>
+                                <span class="px-2 py-1 bg-black/40 rounded text-xs text-gray-300 border border-white/5">Final Cut</span>
+                                <span class="px-2 py-1 bg-black/40 rounded text-xs text-gray-300 border border-white/5">DaVinci Resolve</span>
+                            </div>
+                        </div>
+
+                        <!-- Skill Card 2 -->
+                        <div class="bg-white/5 p-5 rounded-lg hover:bg-white/10 transition duration-300 group">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="font-bold text-lg text-white">Motion Graphics</span>
+                                <i class="fas fa-layer-group text-accent group-hover:scale-110 transition"></i>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-black/40 rounded text-xs text-gray-300 border border-white/5">After Effects</span>
+                                <span class="px-2 py-1 bg-black/40 rounded text-xs text-gray-300 border border-white/5">Roto Brush</span>
+                                <span class="px-2 py-1 bg-black/40 rounded text-xs text-gray-300 border border-white/5">Compositing</span>
+                            </div>
+                        </div>
+
+                        <!-- Skill Card 3 -->
+                        <div class="bg-white/5 p-5 rounded-lg hover:bg-white/10 transition duration-300 group">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="font-bold text-lg text-white">Design & Audio</span>
+                                <i class="fas fa-palette text-green-400 group-hover:scale-110 transition"></i>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-black/40 rounded text-xs text-gray-300 border border-white/5">Photoshop</span>
+                                <span class="px-2 py-1 bg-black/40 rounded text-xs text-gray-300 border border-white/5">Illustrator</span>
+                                <span class="px-2 py-1 bg-black/40 rounded text-xs text-gray-300 border border-white/5">Sound Design</span>
+                            </div>
+                        </div>
+
+                        <!-- Skill Card 4 -->
+                        <div class="bg-white/5 p-5 rounded-lg hover:bg-white/10 transition duration-300 group">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="font-bold text-lg text-white">Social Strategy</span>
+                                <i class="fas fa-hashtag text-pink-500 group-hover:scale-110 transition"></i>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 bg-black/40 rounded text-xs text-gray-300 border border-white/5">Viral Reels</span>
+                                <span class="px-2 py-1 bg-black/40 rounded text-xs text-gray-300 border border-white/5">Ads</span>
+                                <span class="px-2 py-1 bg-black/40 rounded text-xs text-gray-300 border border-white/5">Retention</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section id="experience" class="py-20 bg-card overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-4xl font-display font-bold mb-4">Professional Journey</h2>
+                <p class="text-gray-400">Since 2019, working with brands, institutes, and creators.</p>
+            </div>
+
+            <div class="relative max-w-4xl mx-auto">
+                <!-- Timeline Line -->
+                <div class="absolute left-4 md:left-1/2 h-full w-0.5 bg-gradient-to-b from-primary to-dark transform md:-translate-x-1/2"></div>
+
+                <!-- Timeline Item 1 -->
+                <div class="relative mb-12 md:mb-24 group reveal">
+                    <div class="md:flex items-center justify-between w-full">
+                        <div class="order-1 md:w-5/12 mb-4 md:mb-0 md:text-right">
+                            <h3 class="text-xl font-bold text-white">Freelance Video Editor & Motion Artist</h3>
+                            <p class="text-primary font-medium">2019 – Present</p>
+                            <p class="text-sm text-gray-500 mt-1">Self-Employed</p>
+                        </div>
+                        <div class="z-20 flex items-center order-1 bg-dark border-2 border-primary rounded-full w-8 h-8 absolute left-0 md:left-1/2 transform md:-translate-x-1/2 -translate-y-4 md:translate-y-0">
+                            <div class="w-2 h-2 bg-white rounded-full mx-auto"></div>
+                        </div>
+                        <div class="order-1 md:w-5/12 md:pl-8 pl-12">
+                            <ul class="text-gray-400 text-sm space-y-2 list-disc marker:text-primary">
+                                <li>Delivered 300+ professional video projects.</li>
+                                <li>Specialized in corporate films, wedding cinematography, and social growth.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2: Corporate -->
+                <div class="relative mb-12 md:mb-24 group reveal">
+                    <div class="md:flex items-center justify-between w-full flex-row-reverse">
+                        <div class="order-1 md:w-5/12 mb-4 md:mb-0 md:text-left">
+                            <h3 class="text-xl font-bold text-white">Corporate & Institutional</h3>
+                            <p class="text-accent font-medium">Brand Partnerships</p>
+                            <p class="text-sm text-gray-500 mt-1">CII, Schools, Retail</p>
+                        </div>
+                        <div class="z-20 flex items-center order-1 bg-dark border-2 border-accent rounded-full w-8 h-8 absolute left-0 md:left-1/2 transform md:-translate-x-1/2 -translate-y-4 md:translate-y-0">
+                            <div class="w-2 h-2 bg-white rounded-full mx-auto"></div>
+                        </div>
+                        <div class="order-1 md:w-5/12 md:pr-8 pl-12 md:pl-0 md:text-right">
+                            <ul class="text-gray-400 text-sm space-y-2 inline-block text-left md:text-right">
+                                <li>Edited Annual Highlights & Awards Night for <strong>Young Indians (CII)</strong>.</li>
+                                <li>Produced institutional videos for <strong>Don Bosco</strong>, <strong>St. Xavier’s</strong>, & <strong>St. Joseph’s</strong>.</li>
+                                <li>Brand edits for <strong>PlaceWell Retail</strong>, <strong>MJT Group</strong>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3: Weddings & Podcasts -->
+                <div class="relative mb-12 group reveal">
+                    <div class="md:flex items-center justify-between w-full">
+                        <div class="order-1 md:w-5/12 mb-4 md:mb-0 md:text-right">
+                            <h3 class="text-xl font-bold text-white">Weddings & Podcast Editing</h3>
+                            <p class="text-green-400 font-medium">High-End Productions</p>
+                        </div>
+                        <div class="z-20 flex items-center order-1 bg-dark border-2 border-green-400 rounded-full w-8 h-8 absolute left-0 md:left-1/2 transform md:-translate-x-1/2 -translate-y-4 md:translate-y-0">
+                            <div class="w-2 h-2 bg-white rounded-full mx-auto"></div>
+                        </div>
+                        <div class="order-1 md:w-5/12 md:pl-8 pl-12">
+                            <ul class="text-gray-400 text-sm space-y-2 list-disc marker:text-green-400">
+                                <li>Cinematic wedding films for 30+ couples (e.g., Punam & Chirag).</li>
+                                <li>Podcast editing for leaders like Nilesh Shah, Raghav Iyenger.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Marquee (Static Grid fallback for stability) -->
+    <section class="py-16 bg-dark border-t border-white/5">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-500 uppercase tracking-widest text-xs font-bold mb-8">Trusted By Major Brands & Institutions</p>
+            <div class="flex flex-wrap justify-center gap-4 md:gap-8 opacity-70 grayscale hover:grayscale-0 transition duration-500">
+                <!-- Mock Logos via Text for now as requested names are specific -->
+                <span class="border border-white/10 px-6 py-3 rounded hover:border-white/30 hover:text-white text-gray-400 transition">Young Indians (CII)</span>
+                <span class="border border-white/10 px-6 py-3 rounded hover:border-white/30 hover:text-white text-gray-400 transition">Don Bosco School</span>
+                <span class="border border-white/10 px-6 py-3 rounded hover:border-white/30 hover:text-white text-gray-400 transition">St. Xavier’s Kolkata</span>
+                <span class="border border-white/10 px-6 py-3 rounded hover:border-white/30 hover:text-white text-gray-400 transition">Lion’s Club</span>
+                <span class="border border-white/10 px-6 py-3 rounded hover:border-white/30 hover:text-white text-gray-400 transition">PlaceWell Retail</span>
+                <span class="border border-white/10 px-6 py-3 rounded hover:border-white/30 hover:text-white text-gray-400 transition">MJT Group</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 relative overflow-hidden">
+        <!-- Background Gradient -->
+        <div class="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent pointer-events-none"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-3xl mx-auto bg-card border border-white/10 rounded-2xl p-8 md:p-12 shadow-2xl reveal">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl md:text-4xl font-display font-bold mb-4">Let's Create Something Extraordinary</h2>
+                    <p class="text-gray-400">Available for freelance projects. Drop a message for video editing, motion graphics, or branding inquiries.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                    <a href="tel:9855555874" class="flex flex-col items-center justify-center p-6 rounded-xl bg-white/5 hover:bg-white/10 transition group">
+                        <i class="fas fa-phone text-2xl text-primary mb-3 group-hover:scale-110 transition"></i>
+                        <span class="text-sm text-gray-300">98555 55874</span>
+                    </a>
+                    <a href="mailto:bishu45@gmail.com" class="flex flex-col items-center justify-center p-6 rounded-xl bg-white/5 hover:bg-white/10 transition group">
+                        <i class="fas fa-envelope text-2xl text-accent mb-3 group-hover:scale-110 transition"></i>
+                        <span class="text-sm text-gray-300">bishu45@gmail.com</span>
+                    </a>
+                    <div class="flex flex-col items-center justify-center p-6 rounded-xl bg-white/5 hover:bg-white/10 transition group">
+                        <i class="fas fa-map-marker-alt text-2xl text-green-400 mb-3 group-hover:scale-110 transition"></i>
+                        <span class="text-sm text-gray-300">Siliguri, India</span>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <a href="mailto:bishu45@gmail.com" class="inline-block w-full md:w-auto px-10 py-4 bg-white text-black font-bold rounded-lg hover:bg-gray-200 transition shadow-lg transform hover:-translate-y-1">
+                        Send Message
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-white/5 text-center text-gray-500 text-sm">
+        <div class="container mx-auto px-4">
+            <p>&copy; 2025 Bishu Roy. All rights reserved.</p>
+            <p class="mt-2">Video Editor | Motion Graphics Artist | Creative Visual Designer</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('translate-x-full');
+            document.body.classList.toggle('overflow-hidden');
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        closeBtn.addEventListener('click', toggleMenu);
+        
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+        // Navbar Blur Effect on Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg', 'bg-dark/95');
+                navbar.classList.remove('bg-dark/80');
+            } else {
+                navbar.classList.remove('shadow-lg', 'bg-dark/95');
+                navbar.classList.add('bg-dark/80');
+            }
+        });
+
+        // Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 100;
+
+            revealElements.forEach((reveal) => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Trigger once on load
+        revealOnScroll();
+    </script>
+</body>
+</html>
